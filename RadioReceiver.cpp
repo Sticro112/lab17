@@ -1,44 +1,48 @@
 #include "RadioReceiver.h"
 
-template <typename T>
-RadioReceiver<T>::RadioReceiver(T freq, double sens, const std::string& mod)
+template <typename Tfreq, typename Tmod>
+RadioReceiver<Tfreq, Tmod>::RadioReceiver(Tfreq freq, double sens, Tmod mod)
     : frequency(freq), sensitivity(sens), modulation(mod) {}
 
-template <typename T>
-RadioReceiver<T>::~RadioReceiver() {}
+template <typename Tfreq, typename Tmod>
+RadioReceiver<Tfreq, Tmod>::~RadioReceiver() {}
 
-template <typename T>
-void RadioReceiver<T>::printInfo() const {
-    std::cout << "Radio Receiver (generic)\n";
+template <typename Tfreq, typename Tmod>
+void RadioReceiver<Tfreq, Tmod>::printInfo() const {
+    std::cout << "Generic RadioReceiver:\n";
     std::cout << "Frequency: " << frequency << "\n";
     std::cout << "Sensitivity: " << sensitivity << " uV\n";
     std::cout << "Modulation: " << modulation << "\n\n";
 }
 
-RadioReceiver<double>::RadioReceiver(double freq, double sens, const std::string& mod)
+template <typename Tfreq>
+RadioReceiver<Tfreq, const char*>::RadioReceiver(Tfreq freq, double sens, const char* mod)
     : frequency(freq), sensitivity(sens), modulation(mod) {}
 
-RadioReceiver<double>::~RadioReceiver() {}
+template <typename Tfreq>
+RadioReceiver<Tfreq, const char*>::~RadioReceiver() {}
 
-void RadioReceiver<double>::printInfo() const {
-    std::cout << "Radio Receiver (double specialization)\n";
-    std::cout << std::scientific;
-    std::cout << "Frequency: " << frequency << " Hz\n";
-    std::cout << std::fixed;
+template <typename Tfreq>
+void RadioReceiver<Tfreq, const char*>::printInfo() const {
+    std::cout << "Partial Specialization (const char* mod):\n";
+    std::cout << "Frequency: " << frequency << "\n";
     std::cout << "Sensitivity: " << sensitivity << " uV\n";
-    std::cout << "Modulation: " << modulation << "\n\n";
+    std::cout << "Modulation: " << modulation << " (C-string)\n\n";
 }
 
-RadioReceiver<int>::RadioReceiver(int freq, double sens, const std::string& mod)
+
+RadioReceiver<int, std::string>::RadioReceiver(int freq, double sens, std::string mod)
     : frequency(freq), sensitivity(sens), modulation(mod) {}
 
-RadioReceiver<int>::~RadioReceiver() {}
+RadioReceiver<int, std::string>::~RadioReceiver() {}
 
-void RadioReceiver<int>::printInfo() const {
-    std::cout << "Radio Receiver (int specialization)\n";
+void RadioReceiver<int, std::string>::printInfo() const {
+    std::cout << "Full Specialization (int, std::string):\n";
     std::cout << "Frequency: " << frequency << " MHz\n";
     std::cout << "Sensitivity: " << sensitivity << " uV\n";
-    std::cout << "Modulation: " << modulation << "\n\n";
+    std::cout << "Modulation: " << modulation << " (std::string)\n\n";
 }
 
-template class RadioReceiver<float>;
+template class RadioReceiver<float, const char*>;
+template class RadioReceiver<double, const char*>;
+template class RadioReceiver<int, const char*>;
