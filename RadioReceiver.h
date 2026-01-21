@@ -5,43 +5,45 @@
 #include <string>
 
 
-template <typename T>
+template <typename Tfreq, typename Tmod>
 class RadioReceiver {
 protected:
-    T frequency;
+    Tfreq frequency;
     double sensitivity;
-    std::string modulation;
+    Tmod modulation;
 
 public:
-    RadioReceiver(T freq, double sens, const std::string& mod);
+    RadioReceiver(Tfreq freq, double sens, Tmod mod);
     ~RadioReceiver();
 
     void printInfo() const;
 };
 
-template <>
-class RadioReceiver<double> {
+
+template <typename Tfreq>
+class RadioReceiver<Tfreq, const char*> {
 private:
-    double frequency;
+    Tfreq frequency;
     double sensitivity;
-    std::string modulation;
+    const char* modulation;
 
 public:
-    RadioReceiver(double freq, double sens, const std::string& mod);
+    RadioReceiver(Tfreq freq, double sens, const char* mod);
     ~RadioReceiver();
 
     void printInfo() const;
 };
 
+
 template <>
-class RadioReceiver<int> {
+class RadioReceiver<int, std::string> {
 private:
     int frequency;
     double sensitivity;
     std::string modulation;
 
 public:
-    RadioReceiver(int freq, double sens, const std::string& mod);
+    RadioReceiver(int freq, double sens, std::string mod);
     ~RadioReceiver();
 
     void printInfo() const;
